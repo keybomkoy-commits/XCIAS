@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <!-- 
+        ╔══════════════════════════════════════════════════════════════════════════════╗
+        ║  Protected by คาเค่น คิวซี ║
+        ╚══════════════════════════════════════════════════════════════════════════════╝
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMBERS // XCIAS</title>
+    <link rel="icon" id="siteFavicon" href="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #09090b;
+            --surface: rgba(18, 18, 22, 0.82);
+            --surface-hover: rgba(26, 26, 32, 0.95);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.28);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100vw;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #bg-image {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            filter: grayscale(30%) brightness(0.32);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.96) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 3;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 24px 120px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.45s ease forwards;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 20px;
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .member-counter {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        /* Header */
+        .header-title-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 28px;
+            gap: 8px;
+        }
+
+        .page-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            letter-spacing: 0.22em;
+            margin: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            line-height: 1.05;
+            padding-left: 0.22em;
+        }
+
+        .page-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Search Bar */
+        .search-container {
+            width: 100%;
+            margin-bottom: 48px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            width: 15px;
+            height: 15px;
+            fill: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 100px 13px 44px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+            backdrop-filter: blur(8px);
+            letter-spacing: 0.04em;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+        }
+
+        .search-box input:focus {
+            border-color: var(--border-strong);
+            background: rgba(20, 20, 25, 0.95);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            background: var(--text-primary);
+            color: #09090b;
+            border: 1px solid var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .search-btn:hover {
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        /* Categories */
+        .category-section {
+            width: 100%;
+            margin-bottom: 44px;
+            display: none;
+        }
+
+        .category-section.has-data {
+            display: block;
+            animation: fadeIn 0.35s ease forwards;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .category-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.22em;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .cat-badge-count {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        .category-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Member Grid & Cards */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+
+        .member-card {
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .member-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .member-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            background-color: #18181b;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .member-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .member-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-size: 0.6rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            width: fit-content;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+        }
+
+        .fb-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .fb-btn:hover {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: #09090b;
+        }
+
+        .no-results {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 48px 20px;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            display: none;
+            text-transform: uppercase;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 28px;
+            width: 100%;
+        }
+
+        .page-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: #09090b;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.14em;
+            font-weight: 500;
+        }
+
+        /* Minimal Music Widget */
+        .music-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(14, 14, 17, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            width: 250px;
+            z-index: 99999;
+            transition: height 0.25s ease, border-color 0.2s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .music-widget:hover {
+            border-color: var(--border-strong);
+        }
+
+        .music-widget.collapsed { height: 52px; }
+        .music-widget.expanded { height: 100px; }
+
+        .music-header {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            height: 52px;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .cover-wrapper {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .music-cover {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .playing .music-cover {
+            border-color: var(--border-strong);
+        }
+
+        .music-info-mini {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            gap: 1px;
+        }
+
+        .music-label {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 0.16em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .music-title {
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-primary);
+        }
+
+        .music-link {
+            font-size: 0.58rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-link:hover {
+            color: var(--text-primary);
+        }
+
+        .toggle-icon {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            padding: 4px;
+            transition: transform 0.25s ease;
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px 10px;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            border-top: 1px solid var(--border);
+        }
+
+        .music-widget.expanded .music-controls {
+            opacity: 1;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .vol-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vol-icon {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .vol-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer-credit {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+        }
+
+        .secret-admin-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .secret-admin-link:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 16px 110px;
+            }
+            .music-widget {
+                bottom: 14px;
+                right: 14px;
+                width: 220px;
+            }
+            .footer-credit {
+                padding-bottom: 76px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= ระบบรูปผีโผล่ตอนกด F12 / ตรวจจับ DevTools ================= -->
+    <div id="ghostJumpscare" style="position:fixed; inset:0; z-index:99999999; display:none; justify-content:center; align-items:center; background:rgba(0,0,0,0.96); pointer-events:none;">
+        <div style="text-align:center;">
+            <img src="https://png.pngtree.com/png-vector/20250303/ourmid/pngtree-giving-the-middle-finger-rude-obscene-human-png-image_15635584.png" style="max-width:75vw; max-height:65vh; object-fit:contain; filter:drop-shadow(0 0 40px #ffffff); animation: ghostShake 0.08s infinite;" alt="Ghost">
+            <h1 style="color:#ffffff; font-family:'Oswald',sans-serif; margin-top:20px; letter-spacing:0.2em; text-shadow:0 0 15px #ffffff;">👻 555+</h1>
+        </div>
+    </div>
+    <style>
+        @keyframes ghostShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-12px, 10px) rotate(-4deg); }
+            50% { transform: translate(12px, -10px) rotate(4deg); }
+            75% { transform: translate(-8px, -8px) rotate(-2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+    </style>
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', function(e) {
+            if (
+                e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) || 
+                (e.ctrlKey && e.key.toUpperCase() === 'U')
+            ) {
+                e.preventDefault();
+                const ghost = document.getElementById('ghostJumpscare');
+                if (ghost) {
+                    ghost.style.display = 'flex';
+                    setTimeout(() => { ghost.style.display = 'none'; }, 1500);
+                }
+            }
+        });
+
+        setInterval(() => {
+            const before = performance.now();
+            debugger;
+            const after = performance.now();
+            if (after - before > 100) {
+                document.body.innerHTML = "<div style='background:black;height:100vh;display:flex;justify-content:center;align-items:center;color:#ffffff;font-family:sans-serif;font-size:2rem;text-align:center;'>🚨 ตรวจพบความพยายามแฮก! ระบบได้ทำการล็อกเครื่องมึงเรียบร้อย 555+ 🚨</div>";
+            }
+        }, 800);
+    </script>
+
+    <div id="bg-image"></div>
+    <div class="bg-overlay" id="bgOverlay"></div>
+
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" class="btn-back"><span>←</span> BACK</a>
+            <div id="totalMembersBadge" class="member-counter">0 MEMBERS</div>
+        </div>
+        <div class="header-title-box">
+            <h1 id="dynMemberTitle" class="page-title">XCIAS</h1>
+            <div id="dynMemberSubTitle" class="page-subtitle">MEMBER XCIAS</div>
+        </div>
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24"><path d="M21.71 20.29l-5.005-5.005C17.79 13.785 18.5 11.977 18.5 10c0-4.694-4.306-8.5-9.5-8.5S-0.5 5.306-0.5 10s4.306 8.5 9.5 8.5c1.977 0 3.785-.71 5.285-1.795l5.005 5.005c.39.39 1.024.39 1.414 0 .39-.39.39-1.024 0-1.414zM9 16c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"/></svg>
+                <input type="text" id="searchInput" placeholder="Search members..." autocomplete="off" spellcheck="false">
+                <button class="search-btn" id="searchBtn">SEARCH</button>
+            </div>
+        </div>
+        <div id="noResults" class="no-results">— NO MEMBERS FOUND —</div>
+        <div id="categoryContainer" style="width: 100%;"></div>
+    </div>
+
+    <div id="musicWidget" class="music-widget collapsed">
+        <div class="music-header" id="toggleMusicBtn">
+            <div class="cover-wrapper">
+                <img id="musicCover" class="music-cover" src="https://placehold.co/100x100/111/444?text=🎵" alt="Cover">
+            </div>
+            <div class="music-info-mini">
+                <span class="music-label">AUDIO</span>
+                <div id="musicTitle" class="music-title">Unknown Track</div>
+                <a id="musicLink" class="music-link" href="#" target="_blank">SOURCE LINK</a>
+            </div>
+            <div id="toggleIcon" class="toggle-icon">▲</div>
+        </div>
+        <div class="music-controls">
+            <button id="playPauseBtn" class="ctrl-btn">▶</button>
+            <div class="vol-wrapper">
+                <span class="vol-icon">VOL</span>
+                <input type="range" id="volumeSlider" class="vol-slider" min="0" max="1" step="0.01" value="0.2">
+            </div>
+        </div>
+        <audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <footer class="footer-credit">
+        SYSTEM DESIGN BY QA QEN <span style="opacity: 0.3; margin: 0 8px;">|</span> <a href="" class="secret-admin-link">PANEL</a>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkcHB-js_0ha7hLGcYmyKJ1RuZ33Tz3AE",
+            authDomain: "xcias-c9d9a.firebaseapp.com",
+            projectId: "xcias-c9d9a",
+            storageBucket: "xcias-c9d9a.firebasestorage.app",
+            messagingSenderId: "621776433751",
+            appId: "1:621776433751:web:657e2f6c3945f2da9b2912"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const categoriesConfig = [
+            { id: 'found', name: 'FOUNDERS', roleKey: 'FOUNDERS' },
+            { id: 'lead', name: 'LEADERS', roleKey: 'LEADERS' },
+            { id: 'supp', name: 'SUPPORT & BY', roleKey: 'SUPPORT & BY' },
+            { id: 'memb', name: 'MEMBERS', roleKey: 'MEMBERS' }
+        ];
+
+        let membersData = [];
+        let globalDefaultAvatar = 'https://placehold.co/150/111/fff?text=UOF';
+
+        let currentMemberPage = 1;
+        const membersPerPage = 10;
+
+        const container = document.getElementById('categoryContainer');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const totalMembersBadge = document.getElementById('totalMembersBadge');
+
+        function initCategoryContainers() {
+            container.innerHTML = '';
+            categoriesConfig.forEach(cat => {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                section.id = `section-${cat.id}`;
+                section.innerHTML = `
+                    <div class="category-header">
+                        <h2 class="category-title">${cat.name} <span class="cat-badge-count" id="count-${cat.id}">00</span></h2>
+                        <div class="category-line"></div>
+                    </div>
+                    <div class="member-grid" id="grid-${cat.id}"></div>
+                    <div id="pagination-${cat.id}" class="pagination-container" style="display: none;"></div>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+        function renderMembers(dataToRender, searchTerm = "") {
+            categoriesConfig.forEach(cat => {
+                document.getElementById(`grid-${cat.id}`).innerHTML = '';
+                document.getElementById(`section-${cat.id}`).classList.remove('has-data');
+                document.getElementById(`pagination-${cat.id}`).style.display = 'none';
+            });
+
+            const filteredData = dataToRender.filter(m => m.name.toLowerCase().includes(searchTerm.toLowerCase()));
+            noResults.style.display = filteredData.length === 0 ? 'block' : 'none';
+            totalMembersBadge.innerText = `${filteredData.length} MEMBERS`;
+
+            categoriesConfig.forEach(cat => {
+                const groupList = filteredData.filter(m => m.role.toUpperCase() === cat.roleKey.toUpperCase());
+                if (groupList.length > 0) {
+                    const grid = document.getElementById(`grid-${cat.id}`);
+                    const section = document.getElementById(`section-${cat.id}`);
+                    const pagination = document.getElementById(`pagination-${cat.id}`);
+                    document.getElementById(`count-${cat.id}`).innerText = groupList.length < 10 ? `0${groupList.length}` : groupList.length;
+
+                    let listToRender = groupList;
+                    const isMembersCat = cat.roleKey.toUpperCase() === 'MEMBERS';
+
+                    if (isMembersCat) {
+                        const totalPages = Math.ceil(groupList.length / membersPerPage);
+                        if (currentMemberPage > totalPages && totalPages > 0) currentMemberPage = totalPages;
+                        
+                        listToRender = groupList.slice((currentMemberPage - 1) * membersPerPage, currentMemberPage * membersPerPage);
+                        
+                        if (totalPages > 1) {
+                            pagination.style.display = 'flex';
+                            pagination.innerHTML = `
+                                <button class="page-btn" id="prevPageBtn" ${currentMemberPage === 1 ? 'disabled' : ''}>PREV</button>
+                                <span class="page-info">PAGE ${currentMemberPage} / ${totalPages}</span>
+                                <button class="page-btn" id="nextPageBtn" ${currentMemberPage === totalPages ? 'disabled' : ''}>NEXT</button>
+                            `;
+
+                            document.getElementById('prevPageBtn').addEventListener('click', () => {
+                                if (currentMemberPage > 1) {
+                                    currentMemberPage--;
+                                    renderMembers(dataToRender, searchTerm);
+                                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }
+                            });
+                            
+                            document.getElementById('nextPageBtn').addEventListener('click', () => {
+                                if (currentMemberPage < totalPages) {
+                                    currentMemberPage++;
+                                    renderMembers(dataToRender, searchTerm);
+                                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }
+                            });
+                        }
+                    }
+
+                    listToRender.forEach(member => {
+                        const card = document.createElement('div');
+                        card.className = `member-card`;
+                        const avatarUrl = (member.avatar && member.avatar.trim() !== "") ? member.avatar : globalDefaultAvatar;
+                        card.innerHTML = `
+                            <img src="${avatarUrl}" class="member-avatar" alt="${member.name}">
+                            <div class="member-info">
+                                <h3 class="member-name" title="${member.name}">${member.name}</h3>
+                                <span class="role-tag">${member.role}</span>
+                            </div>
+                            <a href="${member.facebookUrl || '#'}" target="_blank" class="fb-btn" title="Facebook Profile">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            </a>
+                        `;
+                        grid.appendChild(card);
+                    });
+                    section.classList.add('has-data');
+                }
+            });
+        }
+
+        initCategoryContainers();
+
+        const audio = document.getElementById('bgMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicWidget = document.getElementById('musicWidget');
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const toggleIcon = document.getElementById('toggleIcon');
+        
+        let isPlaying = false; 
+        audio.volume = 0.2;
+        volumeSlider.value = 0.2;
+
+        const savedTime = sessionStorage.getItem('musicCurrentTime');
+        const userStopped = sessionStorage.getItem('userStoppedMusic');
+        if (savedTime) audio.currentTime = parseFloat(savedTime);
+
+        if (userStopped !== 'true' && sessionStorage.getItem('musicIsPlaying') === 'true') {
+            audio.play().then(() => { playPauseBtn.innerHTML = '❚❚'; musicWidget.classList.add('playing'); isPlaying = true; }).catch(e=>{});
+        }
+
+        window.addEventListener('beforeunload', () => {
+            sessionStorage.setItem('musicCurrentTime', audio.currentTime);
+            sessionStorage.setItem('musicIsPlaying', isPlaying);
+        });
+
+        document.body.addEventListener('click', (e) => {
+            if (sessionStorage.getItem('userStoppedMusic') === 'true') return;
+            if (!isPlaying && !e.target.closest('#playPauseBtn') && !e.target.closest('.vol-slider') && !e.target.closest('.music-widget')) {
+                audio.play().then(() => { 
+                    playPauseBtn.innerHTML = '❚❚'; 
+                    musicWidget.classList.add('playing'); 
+                    isPlaying = true; 
+                    sessionStorage.setItem('musicIsPlaying', 'true'); 
+                    sessionStorage.setItem('userStoppedMusic', 'false');
+                }).catch(e=>{});
+            }
+        });
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) { 
+                audio.pause(); 
+                playPauseBtn.innerHTML = '▶'; 
+                musicWidget.classList.remove('playing'); 
+                sessionStorage.setItem('musicIsPlaying', 'false');
+                sessionStorage.setItem('userStoppedMusic', 'true'); 
+            } else { 
+                audio.play().then(() => { 
+                    playPauseBtn.innerHTML = '❚❚'; 
+                    musicWidget.classList.add('playing'); 
+                    sessionStorage.setItem('musicIsPlaying', 'true');
+                    sessionStorage.setItem('userStoppedMusic', 'false');
+                }).catch(e=>{}); 
+            }
+            isPlaying = !isPlaying;
+        });
+
+        volumeSlider.addEventListener('input', (e) => { audio.volume = e.target.value; });
+        toggleMusicBtn.addEventListener('click', (e) => {
+            if (e.target.tagName.toLowerCase() === 'a') return;
+            musicWidget.classList.toggle('collapsed');
+            musicWidget.classList.toggle('expanded');
+            toggleIcon.style.transform = musicWidget.classList.contains('expanded') ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        onSnapshot(doc(db, "settings", "homepage"), (docSnap) => {
+            if (docSnap.exists()) {
+                const config = docSnap.data();
+                if (config.bgUrl) document.getElementById('bg-image').style.backgroundImage = `url('${config.bgUrl}')`;
+                if (config.faviconUrl) document.getElementById('siteFavicon').href = config.faviconUrl;
+                if (config.memberTitle) document.getElementById('dynMemberTitle').innerText = config.memberTitle;
+                if (config.memberSubTitle) document.getElementById('dynMemberSubTitle').innerText = config.memberSubTitle;
+                if (config.defaultAvatar) globalDefaultAvatar = config.defaultAvatar;
+                if (config.musicTitle) document.getElementById('musicTitle').innerText = config.musicTitle;
+                if (config.musicLinkText) document.getElementById('musicLink').innerText = config.musicLinkText;
+                if (config.musicLinkUrl) document.getElementById('musicLink').href = config.musicLinkUrl;
+                if (config.musicCoverUrl) document.getElementById('musicCover').src = config.musicCoverUrl;
+            }
+        });
+
+        onSnapshot(collection(db, "members"), (snapshot) => {
+            let firebaseMembers = [];
+            snapshot.forEach(doc => { firebaseMembers.push({ id: doc.id, ...doc.data() }); });
+            membersData = firebaseMembers;
+            renderMembers(membersData, searchInput.value);
+        });
+
+        searchInput.addEventListener('input', (e) => { 
+            currentMemberPage = 1; 
+            renderMembers(membersData, e.target.value); 
+        });
+        document.getElementById('searchBtn').addEventListener('click', () => { 
+            currentMemberPage = 1; 
+            renderMembers(membersData, searchInput.value); 
+        });
+    </script>
+</body>
+</html>
